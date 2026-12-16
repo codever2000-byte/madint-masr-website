@@ -1,0 +1,6 @@
+/* Talala project page — extends butterfly styles */
+@import url("butterfly.css");
+
+.project-hero .hero__title {
+  max-width: 16ch;
+}

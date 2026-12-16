@@ -1,0 +1,261 @@
+/* Taj City project page — extends butterfly styles */
+
+@import url("butterfly.css");
+
+.project-hero .hero__title {
+  max-width: 12ch;
+}
+
+.hero__tag {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  opacity: 0.9;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Zone list */
+.zones {
+  padding: var(--y) 0;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.zones .section-head {
+  margin-bottom: 2rem;
+}
+
+.zones__tabs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.zones__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-inline: var(--x);
+}
+
+.zone-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: 28rem;
+  background: #141414;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.zone-card.is-hidden {
+  display: none;
+}
+
+.zone-card__media {
+  position: relative;
+  min-height: 18rem;
+  overflow: hidden;
+  background: #222;
+}
+
+.zone-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.zone-card:hover .zone-card__media img {
+  transform: scale(1.04);
+}
+
+.zone-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.zone-card__body h3 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.zone-card__body > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  max-width: 42ch;
+}
+
+.zone-specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.zone-specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+}
+
+.zone-specs span {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.zone-specs strong {
+  font-weight: 500;
+  text-align: end;
+}
+
+.zone-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.zones__more {
+  margin: 2rem var(--x) 0;
+}
+
+.map-marker[data-tab]:not(.is-tab-visible) {
+  display: none;
+}
+
+/* Location */
+.location-map {
+  position: relative;
+  min-height: 100svh;
+  color: #fff;
+  overflow: hidden;
+}
+
+.location-map__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.location-map__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+
+.location-map__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0.15) 100%);
+}
+
+.location-map__panel {
+  position: relative;
+  z-index: 2;
+  max-width: min(28rem, 92vw);
+  margin: 0;
+  padding: clamp(5rem, 12vh, 8rem) var(--x);
+}
+
+.location-map__panel .eyebrow {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.location-map__panel h2 {
+  margin: 0.4rem 0 1.4rem;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 500;
+}
+
+.location-map__card {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+.location-map__card-media {
+  height: 10rem;
+  overflow: hidden;
+}
+
+.location-map__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.location-map__card-body {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.location-map__card-body h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.location-points {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.location-points li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.location-points svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--brand);
+}
+
+html[dir="rtl"] .zone-card {
+  direction: rtl;
+}
+
+html[dir="rtl"] .location-map__overlay {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0.15) 100%);
+}
+
+@media (max-width: 900px) {
+  .zone-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .zone-card__media {
+    height: 16rem;
+  }
+
+  .location-map {
+    min-height: auto;
+  }
+
+  .location-map__panel {
+    padding: 4.5rem var(--x) 3rem;
+  }
+}
